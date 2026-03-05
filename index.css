@@ -1,0 +1,1192 @@
+/* ===================================
+   Main Application Styles
+   =================================== */
+
+.app {
+  display: flex;
+  height: 100vh;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  overflow: hidden;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  direction: rtl;
+}
+
+/* ===================================
+   Sidebar Styles
+   =================================== */
+
+.sidebar {
+  width: 420px;
+  background-color: #1e293b;
+  border-left: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  z-index: 50;
+}
+
+.sidebar__nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: #111827;
+  padding: 1rem;
+  margin: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #334155;
+}
+
+.sidebar__nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.sidebar__nav-item--active {
+  background-color: #10b981;
+  color: white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar__nav-item:not(.sidebar__nav-item--active):hover {
+  color: #cbd5e1;
+}
+
+.sidebar__nav-icon {
+  font-size: 1.25rem;
+}
+
+.sidebar__nav-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: tighter;
+}
+
+.sidebar__content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+}
+
+.sidebar__content-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sidebar__footer {
+  padding: 2rem;
+  background-color: #111827;
+}
+
+/* ===================================
+   Custom Scrollbar
+   =================================== */
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ===================================
+   Sections
+   =================================== */
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section__title {
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* ===================================
+   Theme Grid
+   =================================== */
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.theme-card {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 2px solid #334155;
+  background-color: rgba(15, 23, 42, 0.4);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-card--active {
+  border-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.theme-card:not(.theme-card--active):hover {
+  border-color: #475569;
+}
+
+.theme-card__colors {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-card__color-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+}
+
+.theme-card__name {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-right: auto;
+}
+
+.theme-card__preview {
+  width: 100%;
+  height: 0.25rem;
+  background-color: #1e293b;
+  border-radius: 9999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.theme-card__preview-bar {
+  height: 100%;
+}
+
+/* ===================================
+   Color Picker
+   =================================== */
+
+.color-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.color-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.color-picker__label {
+  font-size: 0.625rem;
+  color: #64748b;
+  display: block;
+  text-align: right;
+}
+
+.color-picker__input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+}
+
+.color-picker__input {
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.color-picker__value {
+  font-size: 0.625rem;
+  font-family: monospace;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+/* ===================================
+   Logo Upload
+   =================================== */
+
+.logo-upload {
+  padding: 1.25rem;
+  background-color: rgba(15, 23, 42, 0.4);
+  border-radius: 1rem;
+  border: 2px dashed #334155;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+}
+
+.logo-upload:hover {
+  border-color: #10b981;
+}
+
+.logo-upload__input {
+  display: none;
+}
+
+.logo-upload__preview {
+  height: 3rem;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
+.logo-upload__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-upload__icon {
+  font-size: 1.5rem;
+}
+
+.logo-upload__text {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.logo-upload:hover .logo-upload__text {
+  color: #34d399;
+}
+
+/* ===================================
+   Logo Selection Grid
+   =================================== */
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.logo-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: rgba(15, 23, 42, 0.4);
+  border: 2px solid #334155;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logo-option:hover {
+  border-color: #475569;
+  background-color: rgba(15, 23, 42, 0.6);
+}
+
+.logo-option--selected {
+  border-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.1);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.logo-option__image {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+}
+
+.logo-option__name {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.logo-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.logo-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background-color: #334155;
+}
+
+.logo-divider span {
+  background-color: #1e293b;
+  padding: 0 1rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-remove-button {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  border-radius: 0.75rem;
+  color: #ef4444;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.logo-remove-button:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+/* ===================================
+   Form Inputs
+   =================================== */
+
+.input {
+  width: 100%;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  border-color: #10b981;
+}
+
+.input--title {
+  font-weight: 900;
+}
+
+.input--subtitle {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.input--point {
+  background-color: rgba(15, 23, 42, 0.5);
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.input--point:focus {
+  border-color: #10b981;
+}
+
+.input--section-title {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #10b981;
+  font-weight: 900;
+  margin-bottom: 0.75rem;
+}
+
+.input--section-title:focus {
+  ring: 0;
+}
+
+/* ===================================
+   Content Sections
+   =================================== */
+
+.content-section {
+  margin-bottom: 1.5rem;
+}
+
+.content-section__items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.content-item {
+  background-color: rgba(15, 23, 42, 0.4);
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid #334155;
+}
+
+.content-item__points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ===================================
+   AI Tab
+   =================================== */
+
+.ai-tab {
+  animation: fadeIn 0.3s ease, slideInRight 0.3s ease;
+}
+
+.ai-tab__prompt {
+  width: 100%;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+  outline: none;
+  resize: vertical;
+}
+
+.ai-tab__prompt:focus {
+  ring: 2px;
+  ring-color: #10b981;
+}
+
+.ai-tab__button {
+  width: 100%;
+  background-color: #10b981;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-weight: 900;
+  font-size: 0.875rem;
+  transition: background-color 0.3s ease;
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.ai-tab__button:hover:not(:disabled) {
+  background-color: #059669;
+}
+
+.ai-tab__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===================================
+   Custom CSS Tab
+   =================================== */
+
+.custom-css-tab {
+  animation: fadeIn 0.3s ease, slideInRight 0.3s ease;
+}
+
+.custom-css-tab__textarea {
+  width: 100%;
+  height: 24rem;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  padding: 1rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #6ee7b7;
+  outline: none;
+  direction: ltr;
+}
+
+.custom-css-tab__textarea:focus {
+  ring: 2px;
+  ring-color: #10b981;
+}
+
+/* ===================================
+   Download Button
+   =================================== */
+
+.download-button {
+  width: 100%;
+  background-color: white;
+  color: black;
+  padding: 1rem;
+  border-radius: 1rem;
+  font-weight: 900;
+  font-size: 0.875rem;
+  transition: background-color 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.download-button:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+.download-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.download-button__spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid black;
+  border-top-color: transparent;
+  border-radius: 9999px;
+  animation: spin 1s linear infinite;
+}
+
+/* ===================================
+   Workspace
+   =================================== */
+
+.workspace {
+  flex-grow: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #0f172a;
+}
+
+.workspace__header {
+  height: 4rem;
+  border-bottom: 1px solid #334155;
+  background-color: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+}
+
+.workspace__zoom-controls {
+  display: flex;
+  background-color: #0f172a;
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  border: 1px solid #334155;
+}
+
+.workspace__zoom-button {
+  padding: 0.25rem 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+
+.workspace__zoom-button:hover {
+  background-color: #1e293b;
+}
+
+.workspace__zoom-value {
+  padding: 0.25rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #10b981;
+}
+
+.workspace__status {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.workspace__canvas {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem;
+  overflow: auto;
+  background-image: radial-gradient(#1e293b 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.workspace__preview-wrapper {
+  transform-origin: top center;
+  transition: transform 0.3s ease-out;
+}
+
+/* ===================================
+   Carousel Bar
+   =================================== */
+
+.carousel-bar {
+  height: 8rem;
+  background-color: #1e293b;
+  border-top: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 2.5rem;
+  overflow-x: auto;
+}
+
+.carousel-bar__slide {
+  flex-shrink: 0;
+  height: 6rem;
+  width: 4rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  border: 2px solid #334155;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-bar__slide--active {
+  border-color: #10b981;
+  transform: scale(1.1);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-bar__slide:not(.carousel-bar__slide--active) {
+  opacity: 0.4;
+}
+
+.carousel-bar__slide:not(.carousel-bar__slide--active):hover {
+  opacity: 1;
+}
+
+.carousel-bar__slide-preview {
+  height: 33.33%;
+  width: 100%;
+}
+
+.carousel-bar__add {
+  flex-shrink: 0;
+  height: 6rem;
+  width: 4rem;
+  border: 2px dashed #475569;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: transparent;
+  font-size: 1.5rem;
+}
+
+.carousel-bar__add:hover {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+/* ===================================
+   Slide Preview (Poster)
+   =================================== */
+
+.poster-root {
+  position: relative;
+  box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  margin: 0 auto;
+  user-select: none;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.poster-root * {
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.poster__header {
+  position: relative;
+  height: 40%;
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.poster__bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transform: scale(1.1);
+  opacity: 0.3;
+}
+
+.poster__overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.95;
+  background-size: 20px 20px;
+}
+
+.poster__logo {
+  position: absolute;
+  top: 3.5rem;
+  right: 2.5rem;
+  z-index: 40;
+}
+
+.poster__logo-image {
+  max-width: 120px;
+  max-height: 60px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 1;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.2));
+}
+
+.poster__content-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  z-index: 10;
+  margin-top: 2.5rem;
+}
+
+.poster__headline {
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0;
+  margin-bottom: 1.25rem;
+}
+
+.poster__divider {
+  width: 16rem;
+  height: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 1.25rem;
+  border-radius: 9999px;
+}
+
+.poster__subtitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  opacity: 1;
+  letter-spacing: 0;
+}
+
+.poster__shape-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6rem;
+  z-index: 20;
+}
+
+.poster__content {
+  position: relative;
+  padding-top: 3.5rem;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  padding-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  z-index: 50;
+}
+
+.poster__section-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  border-bottom: 6px solid;
+  padding-bottom: 0.75rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  border-radius: 0.125rem;
+  display: inline-block;
+  letter-spacing: 0;
+}
+
+.poster__items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap-x: 2rem;
+  gap-y: 2.5rem;
+  flex-grow: 1;
+}
+
+.poster__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.poster__item-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.poster__item-tag {
+  padding: 0.625rem 1.5rem;
+  border-radius: 1rem;
+  font-weight: 900;
+  font-size: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid;
+  transition: all 0.3s ease;
+  letter-spacing: 0;
+}
+
+.poster__item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.poster__item-icon-bg {
+  background-color: var(--primary);
+  color: white;
+}
+
+.poster__item-card {
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  flex-grow: 1;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid;
+}
+
+.poster__item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.poster__item-point {
+  font-size: 0.75rem;
+  display: flex;
+  gap: 0.75rem;
+  line-height: 1.625;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.poster__point-bullet {
+  color: var(--secondary);
+  font-weight: 900;
+  font-size: 1.125rem;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ===================================
+   Footer Bar (5px height)
+   =================================== */
+
+.poster__footer-bar {
+  position: relative;
+  height: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  overflow: visible;
+  margin-top: auto;
+}
+.poster__footer-bar {
+  height: 40px;   /* أو 50px حسب التصميم */
+  width: 100%;
+}
+.poster__footer-bar__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+.poster__footer-bar__text {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.poster__footer-bar__text--right {
+  text-align: right;
+  direction: rtl;
+}
+
+.poster__footer-bar__text--left {
+  text-align: left;
+  direction: ltr;
+  font-family: monospace;
+}
+
+.poster__footer-bar__divider {
+  width: 1px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.5);
+  margin: 0 1rem;
+  flex-shrink: 0;
+}
+
+/* Poster root - allow footer to be visible */
+.poster-root {
+  position: relative;
+  box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  margin: 0 auto;
+  user-select: none;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Adjust content height to account for footer */
+.poster__content {
+  padding-top: 3.5rem;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  padding-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  height: calc(58% - 5px);
+  box-sizing: border-box;
+}
+
+.poster__footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8rem;
+  border-top: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 3rem;
+  padding-right: 3rem;
+  z-index: 30;
+}
+
+.poster__footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.poster__footer-url {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.75rem;
+  opacity: 0.8;
+}
+
+.poster__footer-social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transition: all 0.3s ease;
+}
+
+.poster__footer-social:hover {
+  opacity: 1;
+}
+
+.poster__footer-social-icons {
+  display: flex;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.poster__footer-social-handle {
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.poster__footer-divider {
+  height: 4rem;
+  width: 1.5px;
+  background-color: #e2e8f0;
+}
+
+.poster__footer-ministry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.poster__footer-ministry-name {
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0;
+}
+
+.poster__footer-ministry-en {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: tighter;
+}
+
+.poster__footer-logo {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+.poster__footer-logo-image {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+
+/* ===================================
+   Pattern Background
+   =================================== */
+
+.pattern-bg {
+  background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* ===================================
+   Utility Classes
+   =================================== */
+
+.font-black {
+  font-weight: 900;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-regular {
+  font-weight: 400;
+}
+
+/* ===================================
+   Animations
+   =================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(0.5rem);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease, slideInRight 0.3s ease;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.slide-in-from-right-2 {
+  animation: slideInRight 0.3s ease;
+}
+
+.duration-300 {
+  animation-duration: 0.3s;
+}
