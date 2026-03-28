@@ -61,7 +61,7 @@ const App: React.FC = () => {
         items: result.items.map((it: any, i: number) => ({
           ...it,
           id: `ai-${Date.now()}-${i}`,
-          points: it.points.slice(0, 2)
+          points: it.points
         }))
       };
       setSlides(prev => [...prev, newSlide]);
@@ -98,7 +98,6 @@ const App: React.FC = () => {
         useCORS: true,
         backgroundColor: currentSlide.theme.background,
         logging: false,
-        letterRendering: true,
         allowTaint: true
       });
 

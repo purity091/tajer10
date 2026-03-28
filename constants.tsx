@@ -5,66 +5,50 @@ export const THEMES: AppTheme[] = [
   { 
     id: 'altajer-electric', 
     name: 'أزرق التاجر', 
-    primary: '#2563EB',     // Electric Blue
-    secondary: '#3b82f6',   // Lighter Blue
-    text: '#0F172A',        // Charcoal Black
-    background: '#FFFFFF'   // White
-  },
-  { 
-    id: 'mint-fresh', 
-    name: 'النعناع المنعش', 
-    primary: '#10b981',     // Emerald/Mint Green
-    secondary: '#34d399',   // Light Mint
+    primary: '#2563EB',
+    secondary: '#3b82f6',
     text: '#0F172A',
-    background: '#F8FAFC'   // Light Gray
+    background: '#FFFFFF'
   },
   { 
-    id: 'soft-purple', 
-    name: 'البنفسجي الناعم', 
-    primary: '#8b5cf6',     // Soft Purple
-    secondary: '#a78bfa',   // Light Purple
-    text: '#1e1b4b',
-    background: '#faf5ff'
+    id: 'midnight-royal', 
+    name: 'الليل الملكي', 
+    primary: '#6366f1',
+    secondary: '#818cf8',
+    text: '#f8fafc',
+    background: '#0f172a'
   },
   { 
-    id: 'ocean-cyan', 
-    name: 'سيان المحيط', 
-    primary: '#06b6d4',     // Cyan
-    secondary: '#22d3ee',   // Light Cyan
-    text: '#164e63',
-    background: '#f0f9ff'
+    id: 'golden-luxury', 
+    name: 'الفخامة الذهبية', 
+    primary: '#d97706',
+    secondary: '#f59e0b',
+    text: '#451a03',
+    background: '#fffdf5'
   },
   { 
-    id: 'warm-amber', 
-    name: 'العنبر الدافئ', 
-    primary: '#f59e0b',     // Amber/Orange
-    secondary: '#fbbf24',   // Light Amber
-    text: '#431407',
-    background: '#fffbeb'
+    id: 'emerald-clean', 
+    name: 'الزمرد النظيف', 
+    primary: '#059669',
+    secondary: '#10b981',
+    text: '#064e3b',
+    background: '#f0fdf4'
   },
   { 
-    id: 'rose-pink', 
-    name: 'الوردي الزهري', 
-    primary: '#ec4899',     // Rose Pink
-    secondary: '#f472b6',   // Light Pink
-    text: '#500724',
-    background: '#fdf2f8'
+    id: 'rose-elegant', 
+    name: 'الوردي الأنيق', 
+    primary: '#be123c',
+    secondary: '#e11d48',
+    text: '#4c0519',
+    background: '#fff1f2'
   },
   { 
-    id: 'slate-professional', 
-    name: 'الرصاصي الاحترافي', 
-    primary: '#475569',     // Slate Gray
-    secondary: '#64748b',   // Light Slate
-    text: '#0F172A',
-    background: '#F8FAFC'
-  },
-  { 
-    id: 'dark-elegant', 
-    name: 'الداكن الأنيق', 
-    primary: '#000000',     // Pure Black
-    secondary: '#2dd4bf',   // Teal accent
-    text: '#e2e8f0',
-    background: '#111827'   // Dark charcoal
+    id: 'slate-pro', 
+    name: 'الرصاصي المتطور', 
+    primary: '#334155',
+    secondary: '#475569',
+    text: '#f1f5f9',
+    background: '#1e293b'
   }
 ];
 
@@ -117,14 +101,38 @@ export const ICONS = {
 export const INITIAL_SLIDE: any = {
   id: '1',
   mainTitle: 'منصة التاجر الرقمية',
-  subTitle: 'نحو مستقبل رقمي متكامل للأعمال',
-  sectionTitle: 'الحلول الرقمية المتكاملة',
-  backgroundImage: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=1000',
+  subTitle: 'تمكين الأعمال في العصر الرقمي الحديث',
+  sectionTitle: 'المزايا التنافسية لخدماتنا',
+  backgroundImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000',
   theme: THEMES[0],
   items: [
-    { id: 'it1', title: 'حلول تقنية', category: 'economy', iconType: 'economy', points: ['تطوير أنظمة رقمية متكاملة', 'تحول رقمي شامل'] },
-    { id: 'it2', title: 'استشارات مهنية', category: 'job', iconType: 'job', points: ['تأهيل الكوادر البشرية', 'تطوير المهارات الرقمية'] },
-    { id: 'it3', title: 'نمو مستدام', category: 'growth', iconType: 'growth', points: ['زيادة الإنتاجية', 'تحسين الكفاءة التشغيلية'] },
-    { id: 'it4', title: 'تنافسية عالية', category: 'competition', iconType: 'competition', points: ['تعزيز الحضور الرقمي', 'ريادة السوق المحلي'] },
+    { 
+      id: 'it1', 
+      title: 'تحول رقمي', 
+      category: 'economy', 
+      iconType: 'economy', 
+      points: ['أتمتة العمليات التجارية', 'حلول سحابية متقدمة'] 
+    },
+    { 
+      id: 'it2', 
+      title: 'استشارات', 
+      category: 'job', 
+      iconType: 'job', 
+      points: ['خبراء في استراتيجيات النمو', 'تدريب مهني متخصص'] 
+    },
+    { 
+      id: 'it3', 
+      title: 'كفاءة عالية', 
+      category: 'growth', 
+      iconType: 'growth', 
+      points: ['تحسين الأداء التشغيلي', 'تقليل التكاليف الإدارية'] 
+    },
+    { 
+      id: 'it4', 
+      title: 'أمان البيانات', 
+      category: 'competition', 
+      iconType: 'competition', 
+      points: ['تشفير عالي المستوى', 'حماية الخصوصية الرقمية'] 
+    },
   ]
 };

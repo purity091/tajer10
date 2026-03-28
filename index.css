@@ -3,11 +3,21 @@
    =================================== */
 
 /* Import Arabic Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=Almarai:wght@400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
 
 /* ===================================
    Main Application Styles
    =================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, input, button, textarea, select {
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+}
 
 .app {
   display: flex;
@@ -15,7 +25,6 @@
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: #e2e8f0;
   overflow: hidden;
-  font-family: 'Tajawal', 'Cairo', 'Almarai', sans-serif;
   direction: rtl;
 }
 
@@ -76,7 +85,6 @@
 .sidebar__nav-label {
   font-size: 0.625rem;
   font-weight: 700;
-  letter-spacing: 0.025em;
 }
 
 .sidebar__content {
@@ -131,7 +139,6 @@
   font-weight: 700;
   font-size: 0.75rem;
   margin-bottom: 1rem;
-  letter-spacing: 0.05em;
 }
 
 /* ===================================
@@ -788,26 +795,32 @@
 
 .poster-root {
   position: relative;
-  box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.4);
   overflow: hidden;
   margin: 0 auto;
   user-select: none;
-  font-family: 'Tajawal', 'Cairo', 'Almarai', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
   display: flex;
   flex-direction: column;
-  border-radius: 1.5rem;
+  border-radius: 0;
+  background-color: var(--bg);
 }
 
 .poster-root * {
   font-feature-settings: "kern" 1, "liga" 1;
+  letter-spacing: 0 !important;
 }
 
+/* Header Section */
 .poster__header {
   position: relative;
-  height: 42%;
+  min-height: 280px;
+  height: 35%;
   width: 100%;
   overflow: hidden;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .poster__bg-image {
@@ -816,96 +829,97 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(80%) brightness(0.7);
-  transform: scale(1.05);
-  opacity: 0.4;
+  filter: grayscale(40%) brightness(0.6);
+  opacity: 0.5;
+  transition: transform 0.5s ease;
 }
 
 .poster__overlay {
   position: absolute;
   inset: 0;
-  opacity: 1;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0) 100%);
+  z-index: 2;
 }
 
 .poster__header-glow {
   position: absolute;
-  top: -20%;
-  left: -20%;
-  width: 140%;
-  height: 140%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 60%);
   pointer-events: none;
   z-index: 5;
 }
 
 .poster__logo {
   position: absolute;
-  top: 3rem;
-  right: 2.5rem;
-  z-index: 40;
-  background: rgba(255, 255, 255, 0.1);
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
-  padding: 0.75rem 1.25rem;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .poster__logo-image {
-  max-width: 100px;
-  max-height: 50px;
+  max-width: 80px;
+  max-height: 40px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.2));
 }
 
 .poster__content-wrapper {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 3rem;
+  padding: 2.5rem;
   text-align: center;
   z-index: 10;
-  margin-top: 2rem;
 }
 
 .poster__headline {
-  font-size: 44px;
-  line-height: 1.3;
+  font-size: 38px;
+  line-height: 1.25;
   font-weight: 800;
   color: white;
-  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  letter-spacing: 0;
-  margin-bottom: 1.5rem;
-  max-width: 90%;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+  max-width: 95%;
 }
 
 .poster__divider {
-  width: 12rem;
-  height: 0.375rem;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-  margin-bottom: 1.25rem;
+  width: 8rem;
+  height: 4px;
+  background: var(--primary);
+  margin-bottom: 1rem;
   border-radius: 9999px;
+  box-shadow: 0 0 15px var(--primary);
 }
 
 .poster__subtitle {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  opacity: 1;
-  letter-spacing: 0;
-  max-width: 85%;
+  color: #f1f5f9;
+  max-width: 90%;
+  line-height: 1.4;
 }
 
 .poster__wave-divider {
   position: absolute;
-  bottom: 0;
+  bottom: -1px;
   left: 0;
   right: 0;
-  height: 5rem;
-  z-index: 20;
-  line-height: 0;
+  height: 40px;
+  z-index: 10;
 }
 
 .poster__wave-divider svg {
@@ -913,134 +927,118 @@
   height: 100%;
 }
 
+/* Main Content Area */
 .poster__content {
   position: relative;
-  padding-top: 2.5rem;
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
-  padding-bottom: 1rem;
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  box-sizing: border-box;
+  flex: 1;
+  padding: 1.5rem 2rem;
+  gap: 1.25rem;
   z-index: 50;
-  gap: 1.5rem;
+  background-color: var(--bg);
 }
 
 .poster__section-header {
   display: flex;
   justify-content: center;
-  margin-bottom: 0.5rem;
 }
 
 .poster__section-badge {
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  padding: 0.625rem 2rem;
-  border-radius: 2rem;
-  display: inline-block;
-  letter-spacing: 0.025em;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
   border: 1.5px solid;
 }
 
 .poster__items-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.75rem;
-  flex-grow: 1;
+  gap: 1.25rem;
+  flex: 1;
 }
 
+/* Item Styles */
 .poster__item {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 0.75rem;
 }
 
 .poster__item-header {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  padding-right: 1rem;
 }
 
 .poster__item-tag {
-  padding: 0.625rem 1.25rem;
-  border-radius: 2rem;
-  font-weight: 700;
-  font-size: 0.8125rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  border: 1.5px solid;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  letter-spacing: 0;
+  gap: 0.5rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  border: 1px solid;
 }
 
 .poster__item-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.375rem;
-  border-radius: 0.625rem;
-  transition: all 0.3s ease;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.375rem;
 }
 
 .poster__item-icon svg {
-  width: 1rem;
-  height: 1rem;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 .poster__item-card {
-  border-radius: 1.5rem;
-  padding: 1.25rem;
-  flex-grow: 1;
+  flex: 1;
+  padding: 1rem;
+  border-radius: 1.25rem;
   border: 1px solid;
-  transition: all 0.3s ease;
-}
-
-.poster__item-card:hover {
-  transform: translateY(-2px);
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
 .poster__item-list {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 0.625rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .poster__item-point {
-  font-size: 0.8125rem;
   display: flex;
-  gap: 0.75rem;
-  line-height: 1.625;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   font-weight: 500;
-  letter-spacing: 0;
+  color: var(--text);
   align-items: flex-start;
 }
 
 .poster__point-bullet {
-  font-weight: 700;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  user-select: none;
-  flex-shrink: 0;
-  margin-top: 0.125rem;
+  font-size: 0.625rem;
+  margin-top: 0.25rem;
 }
 
-/* ===================================
-   Footer Bar - Modern Gradient Pill
-   =================================== */
-
+/* Footer Section */
 .poster__footer-bar {
   position: relative;
-  height: 45px;
+  height: 50px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 200;
-  margin-top: auto;
-  width: 100%;
+  flex-shrink: 0;
 }
 
 .poster__footer-bar__content {
@@ -1048,9 +1046,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 100%;
-  padding: 0 2.5rem;
-  box-sizing: border-box;
+  padding: 0 2rem;
 }
 
 .poster__footer-bar__text {
@@ -1058,32 +1054,22 @@
   font-weight: 700;
   color: white;
   white-space: nowrap;
-  letter-spacing: 0.025em;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .poster__footer-bar__text--right {
-  text-align: right;
   direction: rtl;
 }
 
 .poster__footer-bar__text--left {
-  text-align: left;
   direction: ltr;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 600;
+  font-family: 'Inter', sans-serif;
 }
 
 .poster__footer-bar__divider {
-  width: 1.5px;
-  height: 16px;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-  margin: 0 1.5rem;
-  flex-shrink: 0;
-  border-radius: 2px;
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 1rem;
 }
 
 /* ===================================
